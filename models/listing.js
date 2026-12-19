@@ -1,3 +1,4 @@
+
 const mongoose = require("mongoose");
 const Schema = mongoose.Schema;
 const Review = require("./review.js");
@@ -16,8 +17,37 @@ const listingSchema = new Schema(
     },
 
     image: {
-      url: String,
-      filename: String,
+      url: {
+        type: String,
+        default: "",
+      },
+
+      filename: {
+        type: String,
+        default: "",
+      },
+
+      attribution: {
+        author: {
+          type: String,
+          default: "",
+        },
+
+        license: {
+          type: String,
+          default: "",
+        },
+
+        licenseUrl: {
+          type: String,
+          default: "",
+        },
+
+        sourceUrl: {
+          type: String,
+          default: "",
+        },
+      },
     },
 
     price: {

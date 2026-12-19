@@ -1,156 +1,420 @@
+﻿
 <style>
+    /* ================= NAVBAR ================= */
+
     .custom-navbar {
-        background: rgba(255, 255, 255, 0.9);
-        backdrop-filter: blur(10px);
-        padding: 12px 32px;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        padding: 12px 24px;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+        border-bottom: 1px solid #f1f1f1;
     }
 
-    /* logo */
+    .custom-navbar .container-fluid {
+        gap: 18px;
+    }
+
+    /* ================= LOGO ================= */
+
+    .navbar-brand {
+        flex-shrink: 0;
+        margin-right: 8px;
+        text-decoration: none;
+    }
+
     .navbar-brand i {
-        font-size: 26px;
+        font-size: 27px;
         color: #ff385c;
         transition: transform 0.2s ease;
     }
 
-    .navbar-brand i:hover {
-        transform: rotate(-10deg) scale(1.1);
+    .navbar-brand:hover i {
+        transform: rotate(-10deg) scale(1.08);
     }
 
-    /* nav links */
+    .brand-text {
+        color: #ff385c;
+        font-size: 21px;
+        font-weight: 750;
+        letter-spacing: -0.7px;
+    }
 
-    .nav-link {
-        font-weight: 500;
+    /* ================= NAV LINKS ================= */
+
+    .custom-navbar .nav-link {
+        color: #333;
+        font-size: 14px;
+        font-weight: 550;
+        white-space: nowrap;
+        padding: 10px 9px;
         position: relative;
-        padding: 6px 10px;
         transition: color 0.2s ease;
     }
 
-    .nav-link:hover {
+    .custom-navbar .nav-link:hover {
         color: #ff385c;
     }
 
-    /* underline animation */
-
-    .nav-link::after {
+    .custom-navbar .nav-link::after {
         content: "";
         position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 0%;
+        bottom: 4px;
+        left: 9px;
+        width: 0;
         height: 2px;
         background: #ff385c;
-        transition: width 0.25s ease;
+        transition: width 0.2s ease;
     }
 
-    .nav-link:hover::after {
+    .custom-navbar .nav-link:hover::after {
+        width: calc(100% - 18px);
+    }
+
+    /* ================= SEARCH ================= */
+
+    .navbar-search {
         width: 100%;
+        max-width: 330px;
+        flex-shrink: 1;
     }
 
-    /* search bar */
-
-    .search-inp {
-        border-radius: 30px;
-        padding: 8px 18px;
-        width: 260px;
+    .search-form {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        padding: 5px 6px 5px 16px;
+        background: #fff;
         border: 1px solid #e5e7eb;
+        border-radius: 40px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
         transition: all 0.2s ease;
     }
 
-    .search-inp:focus {
-        outline: none;
-        border: 1px solid #ff385c;
-        box-shadow: 0 0 0 3px rgba(255, 56, 92, 0.1);
+    .search-form:focus-within {
+        border-color: #ff385c;
+        box-shadow: 0 0 0 3px rgba(255, 56, 92, 0.09);
     }
 
-    /* search button */
+    .search-inp {
+        width: 100%;
+        min-width: 0;
+        border: none;
+        outline: none;
+        background: transparent;
+        font-size: 14px;
+        color: #333;
+        padding: 7px 0;
+    }
+
+    .search-inp::placeholder {
+        color: #888;
+    }
 
     .btn-search {
-        background: #ff385c;
-        border-radius: 50%;
         width: 38px;
         height: 38px;
-        border: none;
-        color: white;
+        flex-shrink: 0;
         display: flex;
         align-items: center;
         justify-content: center;
+        background: #ff385c;
+        border: none;
+        border-radius: 50%;
+        color: white;
         transition: all 0.2s ease;
     }
 
     .btn-search:hover {
         background: #e61e4d;
         transform: scale(1.05);
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
     }
 
-    /* right side links */
+    /* ================= RIGHT ACTIONS ================= */
 
-    .navbar-nav.ms-auto .nav-link {
-        margin-left: 10px;
+    .nav-actions {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        gap: 2px;
     }
+
+    .nav-actions .nav-link {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .host-link {
+        font-weight: 650 !important;
+    }
+
+    .login-pill,
+    .logout-pill {
+        border: 1px solid #e5e7eb;
+        border-radius: 25px;
+        padding: 9px 15px !important;
+        margin-left: 5px;
+        transition: all 0.2s ease;
+    }
+
+    .login-pill:hover,
+    .logout-pill:hover {
+        background: #f8f8f8;
+        border-color: #ff385c;
+    }
+
+    /* ================= DESKTOP LAYOUT ================= */
+
+    @media (min-width: 992px) {
+        .custom-navbar .navbar-collapse {
+            display: grid !important;
+            grid-template-columns: auto auto minmax(220px, 330px) 1fr;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .custom-navbar .navbar-nav {
+            margin: 0 !important;
+            flex-direction: row;
+            align-items: center;
+        }
+
+        .navbar-search {
+            margin: 0 !important;
+            justify-self: center;
+        }
+
+        .nav-actions {
+            justify-self: end;
+        }
+    }
+
+    /* ================= TABLET / MOBILE ================= */
+
+    @media (max-width: 991.98px) {
+        .custom-navbar {
+            padding: 10px 15px;
+        }
+
+        .custom-navbar .navbar-collapse {
+            padding: 15px 0 5px;
+        }
+
+        .custom-navbar .navbar-nav {
+            align-items: stretch !important;
+        }
+
+        .custom-navbar .nav-link {
+            padding: 11px 8px;
+        }
+
+        .navbar-search {
+            max-width: 100%;
+            margin: 12px 0 !important;
+        }
+
+        .nav-actions {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 3px;
+        }
+
+        .login-pill,
+        .logout-pill {
+            margin-left: 0;
+            border: none;
+            border-radius: 8px;
+        }
+
+        .custom-navbar .nav-link::after {
+            display: none;
+        }
+    }
+
+    /* ================= SMALL MOBILE ================= */
+
+    @media (max-width: 575px) {
+        .custom-navbar {
+            padding: 9px 12px;
+        }
+
+        .brand-text {
+            font-size: 19px;
+        }
+
+        .navbar-brand i {
+            font-size: 24px;
+        }
+    }
+
+
+@media (min-width: 992px) {
+    .custom-navbar .container-fluid {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .custom-navbar .navbar-collapse {
+        display: flex !important;
+        flex: 1;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 14px;
+        min-width: 0;
+    }
+
+    .custom-navbar .navbar-nav {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        margin: 0 !important;
+    }
+
+    .navbar-search {
+        flex: 1;
+        min-width: 180px;
+        max-width: 300px;
+        margin: 0 !important;
+    }
+
+    .nav-actions {
+        flex: 1;
+        justify-content: flex-end;
+        gap: 2px;
+    }
+
+    .custom-navbar .nav-link {
+        font-size: 13px;
+        padding-left: 6px;
+        padding-right: 6px;
+    }
+}
+
+
 </style>
 
 
 <nav class="navbar navbar-expand-lg sticky-top custom-navbar">
-    <div class="container-fluid px-4">
+    <div class="container-fluid px-2">
 
         <!-- LOGO -->
-        <a class="navbar-brand d-flex align-items-center gap-2" href="/listings">
+        <a class="navbar-brand d-flex align-items-center gap-2"
+           href="/listings">
+
             <i class="fa-solid fa-compass"></i>
-            <span class="brand-text d-none d-sm-inline">StayEase</span>
+            <span class="brand-text">StayEase</span>
+
         </a>
 
+
         <!-- MOBILE TOGGLE -->
-        <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse"
-            data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+            aria-controls="navbarNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+
             <span class="navbar-toggler-icon"></span>
+
         </button>
+
 
         <div class="collapse navbar-collapse" id="navbarNav">
 
-            <!-- LEFT -->
-            <div class="navbar-nav me-lg-auto mt-3 mt-lg-0">
-                <a class="nav-link" href="/listings">Explore</a>
+            <!-- EXPLORE -->
+            <div class="navbar-nav">
+                <a class="nav-link" href="/listings">
+                    Explore
+                </a>
             </div>
 
-            <!-- CENTER SEARCH -->
-            <div class="navbar-search mx-lg-auto my-3 my-lg-0">
-                <form class="search-form" action="/listings" method="GET">
-                    <input class="search-inp" type="search" name="q" placeholder="Search destinations"
-                        autocomplete="off" value="<%= typeof q !== 'undefined' ? q : '' %>" />
 
-                    <button class="btn-search" type="submit">
+            <!-- SEARCH -->
+            <div class="navbar-search">
+
+                <form
+                    class="search-form"
+                    action="/listings"
+                    method="GET">
+
+                    <input
+                        class="search-inp"
+                        type="search"
+                        name="q"
+                        placeholder="Search destinations"
+                        autocomplete="off"
+                        aria-label="Search destinations"
+                        value="<%= typeof q !== 'undefined' ? q : '' %>"
+                    />
+
+                    <button
+                        class="btn-search"
+                        type="submit"
+                        aria-label="Search">
+
                         <i class="fa-solid fa-magnifying-glass"></i>
+
                     </button>
+
                 </form>
+
             </div>
 
-            <!-- RIGHT SIDE -->
-            <div class="navbar-nav ms-lg-auto align-items-lg-center nav-actions">
+
+            <!-- RIGHT NAVIGATION -->
+            <div class="navbar-nav nav-actions">
 
                 <a class="nav-link host-link" href="/listings/new">
                     Airbnb your home
                 </a>
 
-                <% if(!currUser){ %>
-                    <a class="nav-link" href="/signup">Sign up</a>
-                    <a class="nav-link login-pill" href="/login">Log in</a>
-                    <% } %>
 
-                        <% if(currUser){ %>
-                            <a class="nav-link" href="/wishlist">
-                                Wishlist
-                            </a>
-                            <a class="nav-link" href="/listings/host/my-listings">
-                                My Listings
-                            </a>
-                            <a class="nav-link" href="/bookings/my">My Bookings</a>
-                            <a class="nav-link" href="/bookings/host/dashboard">Host Dashboard</a>
-                            <a class="nav-link logout-pill" href="/logout">Log out</a>
-                            <% } %>
+                <% if (!currUser) { %>
+
+                    <a class="nav-link" href="/signup">
+                        Sign up
+                    </a>
+
+                    <a class="nav-link login-pill" href="/login">
+                        Log in
+                    </a>
+
+                <% } %>
+
+
+                <% if (currUser) { %>
+
+                    <a class="nav-link" href="/wishlist">
+                        Wishlist
+                    </a>
+
+                    <a class="nav-link" href="/listings/host/my-listings">
+                        My Listings
+                    </a>
+
+                    <a class="nav-link" href="/bookings/my">
+                        My Bookings
+                    </a>
+
+                    <a class="nav-link" href="/bookings/host/dashboard">
+                        Host Dashboard
+                    </a>
+
+                    <a class="nav-link logout-pill" href="/logout">
+                        Log out
+                    </a>
+
+                <% } %>
 
             </div>
+
         </div>
     </div>
 </nav>

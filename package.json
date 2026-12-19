@@ -1,6 +1,6 @@
 {
-  "engines":{
-    "node":"v22.15.0"
+  "engines": {
+    "node": "v22.15.0"
   },
   "name": "airbnb",
   "version": "1.0.0",
@@ -13,7 +13,8 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
-   "cloudinary": "^1.41.3",
+    "@faker-js/faker": "^10.6.0",
+    "cloudinary": "^1.41.3",
     "connect-flash": "^0.1.1",
     "connect-mongo": "^6.0.0",
     "dotenv": "^17.2.3",
