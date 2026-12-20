@@ -32,13 +32,22 @@ module.exports.index = async (req, res) => {
     }
 
     // SEARCH FILTER
+
     if (typeof q === "string" && q.trim() !== "") {
-      const searchText = q.trim();
+      const searchText = q.trim().toLowerCase();
+
+      // Escape special regex characters
+      const escapedSearchText = searchText.replace(
+        /[.*+?^${}()|[\]\\]/g,
+        "\\$&"
+      );
+
+      const searchRegex = new RegExp(`^${escapedSearchText}`);
 
       filter.$or = [
-        { title: { $regex: searchText, $options: "i" } },
-        { location: { $regex: searchText, $options: "i" } },
-        { country: { $regex: searchText, $options: "i" } }
+        { titleSearch: searchRegex },
+        { locationSearch: searchRegex },
+        { countrySearch: searchRegex },
       ];
     }
 
@@ -274,28 +283,23 @@ module.exports.renderEditForm = async (req, res) => {
 module.exports.updateListing = async (req, res) => {
   const { id } = req.params;
 
-  const listing = await Listing.findByIdAndUpdate(
-    id,
-    { ...req.body.listing },
-    {
-      new: true,
-      runValidators: true
-    }
-  );
+  const listing = await Listing.findById(id);
 
   if (!listing) {
     req.flash("error", "Listing you requested does not exist!");
     return res.redirect("/listings");
   }
 
+  listing.set(req.body.listing);
+
   if (req.file) {
     listing.image = {
       url: req.file.path,
       filename: req.file.filename
     };
-
-    await listing.save();
   }
+
+  await listing.save();
 
   req.flash("success", "Listing Updated!");
 
@@ -303,7 +307,7 @@ module.exports.updateListing = async (req, res) => {
 };
 
 
-// ================= DELETE LISTING =================
+// ============== DELETE LISTING =================
 
 module.exports.destroyListing = async (req, res) => {
   const { id } = req.params;

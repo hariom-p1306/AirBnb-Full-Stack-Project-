@@ -69,6 +69,22 @@ const listingSchema = new Schema(
       trim: true,
     },
 
+    // Normalized fields for optimized search
+    titleSearch: {
+      type: String,
+      default: "",
+    },
+
+    locationSearch: {
+      type: String,
+      default: "",
+    },
+
+    countrySearch: {
+      type: String,
+      default: "",
+    },
+
     category: {
       type: String,
       required: true,
@@ -100,6 +116,16 @@ const listingSchema = new Schema(
   { timestamps: true }
 );
 
+// Maintain normalized search fields before saving
+listingSchema.pre("save", function (next) {
+  this.titleSearch = this.title.trim().toLowerCase();
+  this.locationSearch = this.location.trim().toLowerCase();
+  this.countrySearch = this.country.trim().toLowerCase();
+
+  next();
+});
+
+// Delete associated reviews when a listing is deleted
 listingSchema.post("findOneAndDelete", async (listing) => {
   if (listing) {
     await Review.deleteMany({ _id: { $in: listing.reviews } });
